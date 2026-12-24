@@ -8,7 +8,9 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const name = readdirSync(inputDir).find((f) => f.endsWith(".in"));
+const name = readdirSync(inputDir)
+  .filter((f) => f.endsWith(".in"))
+  .sort()[0];
 if (!name) throw new Error("no .in file in input dir");
 const buf = readFileSync(`${inputDir}/${name}`);
 
